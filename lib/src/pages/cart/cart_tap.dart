@@ -93,6 +93,7 @@ class _CartTapState extends State<CartTap> {
                     ),
                     onPressed: () async{
                       bool? result = await showOrderConfirmation();
+                      print(result);
                     },
                     child: const Text(
                       'Concluir pedido',
@@ -126,6 +127,9 @@ class _CartTapState extends State<CartTap> {
                 Navigator.of(context).pop(false);
               },
               child: const Text('Não',
+                style: TextStyle(
+                  color: Colors.green,
+                )
               ),
             ),
             ElevatedButton(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:greengrocer/src/pages/cart/cart_tap.dart';
 import 'package:greengrocer/src/pages/home/home_tab.dart';
+import 'package:greengrocer/src/pages/profile/profile_tap.dart';
 
 class BaseScreen extends StatefulWidget {
   BaseScreen({super.key});
@@ -23,7 +24,7 @@ class _BaseScreenState extends State<BaseScreen> {
           Hometab(),
           CartTap(),
           Container(color: Colors.yellow,),
-          Container(color: Colors.blueAccent,),
+          const ProfileTap(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

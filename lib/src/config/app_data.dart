@@ -1,6 +1,7 @@
 
 import 'package:greengrocer/src/models/cart_item_model.dart';
 import 'package:greengrocer/src/models/item_model.dart';
+import 'package:greengrocer/src/models/user_model.dart';
 
 ItemModel apple = ItemModel(
   description:
@@ -79,3 +80,11 @@ List<CartItemModel> cartItems = [
   CartItemModel(item: grape, quantity: 1),
   CartItemModel(item: guava, quantity: 3),
 ];
+
+UserModel user = UserModel(
+  name: 'Tharlis Sampaio',
+  email: 'tharlis.sampaio@example.com',
+  phone: '(11) 99999-9999',
+  cpf: '123.456.789-00',
+  password: 'password123',
+);
