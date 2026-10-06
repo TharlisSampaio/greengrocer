@@ -1,6 +1,7 @@
 
 import 'package:greengrocer/src/models/cart_item_model.dart';
 import 'package:greengrocer/src/models/item_model.dart';
+import 'package:greengrocer/src/models/order_model.dart';
 import 'package:greengrocer/src/models/user_model.dart';
 
 ItemModel apple = ItemModel(
@@ -88,3 +89,43 @@ UserModel user = UserModel(
   cpf: '123.456.789-00',
   password: 'password123',
 );
+
+
+List<OrderModel> orders = [
+  OrderModel(
+    id: '1',
+    createdDateTime: DateTime.parse('2023-06-01 10:00:00'),
+    overdueDateTime: DateTime.parse('2023-06-05 10:00:00'),
+    items: [
+      CartItemModel(item: apple, quantity: 2),
+      CartItemModel(item: grape, quantity: 1),
+    ],
+    status: 'delivered',
+    copyAndPaste: '1234567890',
+    total: 16.4,
+  ),
+  OrderModel(
+    id: '2',
+    createdDateTime: DateTime.parse('2023-06-02 14:30:00'),
+    overdueDateTime: DateTime.parse('2023-06-06 14:30:00'),
+    items: [
+      CartItemModel(item: guava, quantity: 3),
+      CartItemModel(item: kiwi, quantity: 2),
+    ],
+    status: 'pending_payment',
+    copyAndPaste: '0987654321',
+    total: 29.5,
+  ),
+  OrderModel(
+    id: '3',
+    createdDateTime: DateTime.parse('2023-06-03 09:15:00'),
+    overdueDateTime: DateTime.parse('2023-06-07 09:15:00'),
+    items: [
+      CartItemModel(item: mango, quantity: 1),
+      CartItemModel(item: papaya, quantity: 2),
+    ],
+    status: 'canceled',
+    copyAndPaste: '5678901234',
+    total: 18.0,
+  ),
+];
