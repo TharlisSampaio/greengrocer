@@ -3,6 +3,7 @@ import 'package:greengrocer/src/config/app_data.dart' as AppData;
 import 'package:greengrocer/src/config/custom_colors.dart';
 import 'package:greengrocer/src/models/cart_item_model.dart';
 import 'package:greengrocer/src/pages/cart/components/cart_tile.dart';
+import 'package:greengrocer/src/pages/commons_widgets/payment_dialog.dart';
 import 'package:greengrocer/src/services/utils_services.dart';
 
 class CartTap extends StatefulWidget {
@@ -67,19 +68,27 @@ class _CartTapState extends State<CartTap> {
               ],
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Total geral',
-                  style: TextStyle(
-                    fontSize: 12,
-                  )
-                ),
-                Text(
-                  utilsServices.priceToCurrency(totalCartPrice()),
-                  style: TextStyle(
-                    fontSize: 23,
-                    color: CustomColors.customSwatchColor,
-                    fontWeight: FontWeight.bold,
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Total geral',
+                        style: TextStyle(
+                          fontSize: 12,
+                        )
+                      ),
+                      Text(
+                        utilsServices.priceToCurrency(totalCartPrice()),
+                        style: TextStyle(
+                          fontSize: 23,
+                          color: CustomColors.customSwatchColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(
@@ -93,12 +102,23 @@ class _CartTapState extends State<CartTap> {
                     ),
                     onPressed: () async{
                       bool? result = await showOrderConfirmation();
-                      print(result);
+                      
+                      if(result ?? false) {
+                        showDialog(
+                          context: context, 
+                          builder: (_) {
+                            return PaymentDialog(
+                              order: AppData.orders.first,
+                            );
+                          }
+                        );
+                      }
                     },
                     child: const Text(
                       'Concluir pedido',
                       style: TextStyle(
                         fontSize: 18,
+                        color: Colors.white,
                       )
                     ),
                   ),
